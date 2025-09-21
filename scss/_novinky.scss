@@ -1,0 +1,14 @@
+@use 'variables' as var;
+
+.novinka {
+    &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -1.5rem;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 2px;
+        background-color: white;
+    }
+}

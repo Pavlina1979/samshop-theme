@@ -1,0 +1,64 @@
+@use 'variables' as var;
+
+.galerie {
+    counter-reset: galerie -1;
+    list-style-type: none;
+    padding: 0;
+    border-bottom: 2px dotted darken(var.$primary, 10) ;
+    padding-bottom: 1rem;
+
+    &:last-of-type {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    &-polozka {
+        /* @media (min-width: 1200px) {
+            height: 150px;
+        }*/
+        
+
+        &:first-child .galerie-cislo {
+            display: none;
+        }
+
+    }
+
+    &-cislo {
+        left: 1.5rem;
+        top: .5rem;
+        color: black;
+        font-size: 1rem;
+        background-color: white;
+        z-index: 2;
+    }
+    
+
+    &-fotka {
+        @media (min-width: 1200px) {
+            height: 150px;
+            object-fit: contain;
+        }
+    }
+
+    &-border {
+        transition: all .2s ease;
+        &:hover, &:focus {
+            transform: scale(1.1);
+        }
+    }
+    
+        
+}
+
+.kategorie-filtrovani {
+    div {
+        display: inline-block !important;
+        margin-right: .5rem;
+    }
+
+    input {
+        display: inline-block !important;
+        margin-bottom: 3px;
+    }
+}

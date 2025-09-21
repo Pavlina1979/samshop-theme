@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Theme override to display a single Drupal page while offline.
+ *
+ * All available variables are mirrored in page.html.twig.
+ * Some may be blank but they are provided for consistency.
+ *
+ * @see template_preprocess_maintenance_page()
+ */
+#}
+<main role="main">
+
+
+  <div class="container mt-5 user-page">
+      <div class="row">
+        <div class="col-6 mx-auto text-center">
+          {% if title %}
+    <h1>{{ title }}</h1>
+  {% endif %}
+          <img class="img-fluid mx-auto d-block w-50 mb-5" src="{{ base_path ~ directory }}/img/samurai.webp" alt="Válečná maska japonského samuraie" width="428" height="486">
+          {{ page.content }}
+        </div>
+      </div>
+       
+    </div>
+
+</main>
+
+{% if page.sidebar_first %}
+  <aside role="complementary">
+    {{ page.sidebar_first }}
+  </aside>
+{% endif %}
+
+{% if page.sidebar_second %}
+  <aside role="complementary">
+    {{ page.sidebar_second }}
+  </aside>
+{% endif %}
+
+{% if page.footer %}
+  <footer role="contentinfo">
+    {{ page.footer }}
+  </footer>
+{% endif %}

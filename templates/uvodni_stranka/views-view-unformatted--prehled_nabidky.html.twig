@@ -1,0 +1,44 @@
+{#
+/**
+ * @file
+ * Theme override to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+  
+{% endif %}
+{% for row in rows %}
+  {%
+    set row_classes = [
+      default_row_class ? 'col-lg-6 col-6 mb-5',
+    ]
+  %}
+  {% set base_url = render_var(url('<front>'))  %}
+    {% set url = base_url|trim('/', 'right') %}
+  <div{{ row.attributes.addClass('col-lg-6 col-12 produkt-col position-relative') }}>
+  <a class="d-block d-md-none text-center mb-4 link-mobil" href="{{ url }}{{row.content['#row']._entity.path[0].value['alias']}}" ><h3 class="h2">{{row.content['#row']._entity.title[0].value}}</h3></a>
+    <div class="produkt omezeni-pohybu d-flex flex-column position-relative mb-md-0 mb-5">
+      <div class="nazev d-flex justify-content-center align-items-center">
+        <h3 class="text-center p-md-3 mb-3 mb-md-0 d-md-block d-none">{{row.content['#row']._entity.title[0].value}}</h3>
+      </div>
+      <div class="popis d-flex justify-content-center align-items-center p-md-3 text-start mb-3 mb-md-0">
+       
+        {{row.content['#row']._entity.field_informace_k_objednavkam[0].value|raw}}
+      </div>
+      <img loading="lazy" width="{{row.content['#row']._entity.field_fotka_portfolia.entity.field_media_image.width}}" height="{{row.content['#row']._entity.field_fotka_portfolia.entity.field_media_image.height}}" alt="{{row.content['#row']._entity.field_fotka_portfolia.entity.field_media_image.alt}}" class="img-fluid mx-auto" src="{{file_url(row.content['#row']._entity.field_fotka_portfolia.entity.field_media_image.entity.uri.value)}}">
+      
+    </div>    
+  </div>
+{% endfor %}

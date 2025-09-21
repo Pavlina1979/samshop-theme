@@ -1,0 +1,15 @@
+global-styling:
+  css:
+    theme:
+      css/styly.min.css: {}
+global-scripts:
+  js:
+    js/bootstrap.bundle.min.js: { attributes: { defer: true } }
+    js/popper.min.js: { attributes: { defer: true } }
+    js/script.min.js: { attributes: { defer: true } }
+lightbox:
+  css:
+    theme:
+      css/baguetteBox.min.css: {}
+  js:
+    js/baguetteBox.min.js: { attributes: { defer: true } }

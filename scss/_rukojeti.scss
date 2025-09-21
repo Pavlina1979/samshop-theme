@@ -1,0 +1,24 @@
+.rukojeti {
+    counter-reset: rukojet;
+}
+
+.rukojeti li {
+    counter-increment: rukojet;
+	user-select: none;
+    list-style: none;
+}
+.rukojet-cislo {
+    left: -1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+	height: 25px;
+	color: black;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+
+    &::before {
+        content: counter(rukojet) '.';
+    }
+}

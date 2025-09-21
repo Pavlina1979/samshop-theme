@@ -1,0 +1,81 @@
+.portfolio {
+
+  &-preview {
+    transition: all .25s ease;
+    &:hover {
+      transform: scale(1.05);
+    }
+    &::after {
+      content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1rem;
+  width: 200px;
+  height: 5px;
+  transform: translateX(-50%);
+  background-color: #ddd;
+    }
+
+    @media (min-width: 768px) {
+      &::after {
+        display: none;
+      }
+  }
+    h2 {
+
+      a {
+        text-decoration: none;
+        font-weight: 500;
+      }
+    }
+  }
+
+  &-nahled {
+  height: 250px;
+  object-fit: contain;
+  object-position: center center;
+  }
+
+  &-produkt {
+    flex: 0 0 20%;
+    text-align: center;
+  }
+
+  &-prehled {
+    .form-checkboxes {
+      display: flex;
+      column-gap: 3rem;
+    }
+    .form-actions {
+      display: flex;
+      justify-content: center;
+    }
+  }
+}
+
+.gallery {
+  a {
+    border: 1px solid rgb(223, 223, 223);
+    border-radius: 5px;
+    transition: all .25s ease;
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+.produkt-foto { 
+  @media (min-width: 992px) {
+    height: 200px;
+    object-fit: contain;
+    object-position: center center; 
+  }
+}
+#baguetteBox-slider img {
+  background-color: white;
+}
+input.js-hide {
+  display: none !important;
+}
+.select-form {
+  max-width: 250px;
+}

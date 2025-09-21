@@ -1,0 +1,201 @@
+@use 'variables' as var;
+
+
+.info {
+    font-size: 1.6rem;
+    background-color: rgba(var.$primary, 80%) ;
+    color: var.$dark;
+
+    a {
+        text-decoration: none;
+        color: white;
+    }
+
+    &-left {
+        text-align: right;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+.nabidka {
+    text-decoration: none;
+    color: black;
+    div {
+        transition: all .2s ease;
+    }
+    &:hover, &:focus {
+        div:first-child {
+            transform: translateX(-50px);
+        }
+        div:last-child {
+            transform: translateX(50px);
+        }
+    }
+    &-img {
+        height: 300px;
+        object-fit: cover;
+        object-position: center center;
+    }
+}
+.produkt {
+    text-decoration: none;
+    font-weight: normal;
+
+    &-col:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 1rem;
+        width: 200px;
+        height: 5px;
+        transform: translateX(-50%);
+        background-color: darken(var.$primary, 5);
+        @media (min-width: 768px) {
+            display: none;
+        }
+    }
+    .popis {
+        color: var.$dark;
+        text-align: center;
+
+        ul {
+            display: flex;
+            justify-content: center;
+            column-gap: 2rem;
+            row-gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+        }
+
+        li {
+            list-style-type: none;
+        }
+
+        a {
+            text-decoration: underline;
+            color: black;
+            font-size: 1.3rem;
+            @media (min-width: 768px) {
+                font-size: inherit
+            }
+        }
+    }
+    img {
+        height: 300px;
+        object-fit: contain;
+        object-position: center center;
+        @media (min-width: 768px) {
+            height: 400px;
+        }
+    }
+    .nazev {
+        height: auto;
+        bottom: 0;
+        color: var.$dark;
+        h3 {
+            margin-bottom: 0;
+            font-size: 1.4rem;
+            width: 100%;
+        }
+    }
+    @media (min-width: 768px) {
+        overflow: hidden;
+        background-color: rgba(255,255,255, .6);
+        
+        
+    
+        
+    
+    
+        .nazev {
+            position: absolute;
+            color: var.$dark;
+            transition: all .3s ease-out;
+            margin-bottom: 0;
+            height: 100%;
+            width: 100%;
+    
+            @media (min-width: 768px) {
+            bottom: 0;      
+            }
+    
+            h3 {
+                width: auto;
+                margin-bottom: 0;
+                font-size: 1.4rem;
+                background-color: white;
+                /* color: white; */
+                color: var.$dark;
+                border: 3px solid;
+                opacity: 1;
+                transition: all .2s ease;
+                @media (min-width: 768px) {
+                    font-size: 2rem;
+                    /* background-color: var.$secondary; */
+                }       
+               
+            }
+        }
+    
+        /*&:hover .nazev, &:focus .nazev {
+            bottom: -100%;
+        }*/
+    
+        .popis {
+            margin-bottom: 0;
+            font-size: 1.8rem;
+            background-color: white;
+            @media (min-width: 768px) {
+            position: absolute;
+            width: 80%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0);   
+            text-align: center;
+            transition: all .2s ease;
+            opacity: 0;
+            font-size: 1.2rem;
+            }
+            
+            h3 {
+                margin-bottom: 0;
+                font-size: 1.4rem;
+                @media (min-width: 768px) {
+                    font-size: 2rem;
+                }       
+               
+            }
+    
+            p:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        &:hover, &:focus-within {
+            h3 {
+                opacity: 0;
+            }
+
+            .popis {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+                /* color: white; */
+                color: var.$dark;
+                /* background-color: var.$secondary; */
+                border: 2px solid;
+            }            
+        }   
+    }  
+    
+}
+.link-mobil {
+    color: black;
+
+    &:hover {
+        color: black;
+    }
+}
+

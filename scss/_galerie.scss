@@ -1,0 +1,50 @@
+.galerie {
+    counter-reset: galerie -1;
+    list-style-type: none;
+    padding: 0;
+
+    &-polozka {
+        counter-increment: galerie;
+        @media (min-width: 1200px) {
+            height: 150px;
+        }
+        
+
+        &:first-child .galerie-cislo {
+            display: none;
+        }
+
+    }
+
+    &-cislo {
+        left: 1rem;
+        top: 0;
+        color: black;
+        font-size: 1rem;
+        background-color: white;
+    
+        &::before {
+            content: counter(galerie) '.';
+        }
+    }
+    
+
+    &-fotka {
+        
+        @media (min-width: 1200px) {
+            height: 150px;
+            object-fit: contain;
+        }
+    }
+
+    &-modal {
+        
+        img {
+            @media (min-width: 768px) {
+                max-height: 80vh;
+                object-fit: contain;
+            }
+            
+        }
+    }
+}

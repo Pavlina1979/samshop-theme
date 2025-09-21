@@ -1,0 +1,37 @@
+@use 'variables' as var;
+
+.sliding-popup-bottom {
+  z-index: 999 !important;
+}
+
+.eu-cookie-compliance-banner {
+  border-top: 3px solid var.$primary !important;
+}
+
+.eu-cookie-compliance-message {
+  p {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+
+.find-more-button {
+  font-size: 1.2rem;
+}
+
+.info {
+  background-color: var.$secondary;
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+
+  @media (min-width: 768px) {
+    padding-top: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

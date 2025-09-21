@@ -1,0 +1,37 @@
+@use 'variables' as var;
+
+.footer {
+    background-color: var.$secondary;
+
+    a {
+        color: white;
+    }
+
+    .socialni {
+        &-kontakty {
+            display: flex;
+        }
+        &-ikona {
+            fill: white;
+        }
+    }
+
+    .dropdown-socialni-kontakty {
+        display: none;
+    }
+    
+}
+
+.ikonky {
+    width: 120px;
+    a {
+        color: black;
+        font-size: 1.8rem;
+    }
+}
+
+.web-logo {
+    width: 90px;
+    height: 38px;
+    object-fit: contain;
+}

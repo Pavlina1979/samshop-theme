@@ -1,0 +1,27 @@
+.figure {
+    &-img {
+        max-height: 300px;
+        object-fit: contain;
+        object-position: center center;
+    }
+}
+
+.sam-img {
+
+    @media (min-width: 992px) {
+        object-fit: cover;
+        object-position: center -30px;
+        max-height: 500px;
+    }
+}
+
+.o-jitce {
+    @media (min-width: 992px) {
+        columns: 2;
+        column-gap: 3rem;
+    }
+}
+
+.podsekce-o-mne:not(:nth-last-of-type(2)) {
+    display: none;
+}

@@ -1,0 +1,263 @@
+{#
+/**
+ * @file
+ * Theme override to display a node.
+ *
+ * Available variables:
+ * - node: The node entity with limited access to object properties and methods.
+ *   Only method names starting with "get", "has", or "is" and a few common
+ *   methods such as "id", "label", and "bundle" are available. For example:
+ *   - node.getCreatedTime() will return the node creation timestamp.
+ *   - node.hasField('field_example') returns TRUE if the node bundle includes
+ *     field_example. (This does not indicate the presence of a value in this
+ *     field.)
+ *   - node.isPublished() will return whether the node is published or not.
+ *   Calling other methods, such as node.delete(), will result in an exception.
+ *   See \Drupal\node\Entity\Node for a full list of public properties and
+ *   methods for the node object.
+ * - label: (optional) The title of the node.
+ * - content: All node items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - author_picture: The node author user entity, rendered using the "compact"
+ *   view mode.
+ * - metadata: Metadata for this node.
+ * - date: (optional) Themed creation date field.
+ * - author_name: (optional) Themed author name field.
+ * - url: Direct URL of the current node.
+ * - display_submitted: Whether submission information should be displayed.
+ * - attributes: HTML attributes for the containing element.
+ *   The attributes.class element may contain one or more of the following
+ *   classes:
+ *   - node: The current template type (also known as a "theming hook").
+ *   - node--type-[type]: The current node type. For example, if the node is an
+ *     "Article" it would result in "node--type-article". Note that the machine
+ *     name will often be in a short form of the human readable label.
+ *   - node--view-mode-[view_mode]: The View Mode of the node; for example, a
+ *     teaser would result in: "node--view-mode-teaser", and
+ *     full: "node--view-mode-full".
+ *   The following are controlled through the node publishing options.
+ *   - node--promoted: Appears on nodes promoted to the front page.
+ *   - node--sticky: Appears on nodes ordered above other non-sticky nodes in
+ *     teaser listings.
+ *   - node--unpublished: Appears on unpublished nodes visible only to site
+ *     admins.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - content_attributes: Same as attributes, except applied to the main
+ *   content tag that appears in the template.
+ * - author_attributes: Same as attributes, except applied to the author of
+ *   the node tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - view_mode: View mode; for example, "teaser" or "full".
+ * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+ * - page: Flag for the full page state. Will be true if view_mode is 'full'.
+ * - readmore: Flag for more state. Will be true if the teaser content of the
+ *   node cannot hold the main body content.
+ * - logged_in: Flag for authenticated user status. Will be true when the
+ *   current user is a logged-in member.
+ * - is_admin: Flag for admin user status. Will be true when the current user
+ *   is an administrator.
+ *
+ * @see template_preprocess_node()
+ *
+ */
+#}
+
+<article{{ attributes }}>
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-12 col-lg-7 mb-5 mx-auto text-center">
+        <h1>{{ label }}</h1>
+
+        {{ content.body }}
+      </div>
+    </div>
+
+    <div class="text-center mb-5">
+      <a class="zobrazit-galerii text-center py-3 px-4 btn btn-tertiary" href="{{ url('<front>') }}{{ content.field_odkaz_na_galerii['#items'].value }}">Zobrazit celý katalog {{ label }}</a>
+      </div>
+  </div>
+  <div class="container-fluid pb-md-5 pb-sm-0">
+    {% for item in node.field_ukazka_predmety %}
+    
+      {% if loop.index is odd %}
+      
+
+      <div class="row align-items-center mb-5 mb-md-0 ukazka" id="{{ item.entity.field_nadpis_slidu.value }}">
+        
+      <div class="col-lg-5 col-md-12 mb-md-5 mb-3">
+
+        <div class="gallery position-relative">
+
+          {% for galleryitem in item.entity.field_galerie_produktu %}
+
+          <div class="col-12 gallery-predmet">
+            <button type="button" class="btn btn-gallery position-relative {% if not loop.first %} d-none {% endif %}" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index }}">
+              <img loading="lazy" class="img-fluid" src="{{ file_url(galleryitem.entity.field_foto_produktu.entity.field_media_image.entity.uri.value) }}" alt="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.alt}}" width="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.width}}" height="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.height}}">
+              <div class="gallery-cta">Klikni pro ukázky</div>
+              </button>
+          </div> 
+
+
+            <div class="modal" id="portfolioModal{{ loop.parent.loop.index }}-{{ loop.index }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+              <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+                <div class="modal-content">
+                  <div class="modal-header position-relative d-flex flex-column justify-content-center">
+                
+                    {% if loop.length > 1 %}
+                  <div class="loop-info w-100 text-center mx-auto d-lg-none d-block py-lg-0 py-3">{{ loop.index }} / {{ loop.length }}</div>               
+                  {% endif %}
+                    <button type="button" class="btn-close position-absolute" data-bs-dismiss="modal" aria-label="Close"></button>
+                   </div>
+                  
+                  <div class="modal-body row pt-2 pt-lg-0">
+             
+                    <div class="col-lg-7 col-md-12 pb-2 pb-lg-0">
+                
+                      <div class="d-block d-md-none small text-center mb-2"> Použij šipky nahoře.</div>
+                     
+                      <img loading="lazy" class="img-fluid mx-auto d-block modal-img" src="{{ file_url(galleryitem.entity.field_foto_produktu.entity.field_media_image.entity.uri.value) }}" alt="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.alt}}" width="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.width}}" height="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.height}}" >
+                    </div>
+                    <div class="col-lg-5 col-md-12 pb-3">
+                      
+                      {{ galleryitem.entity.field_popisek_produktu.value|raw }}
+                    </div>
+                </div> 
+                <div class="modal-footer">
+                 
+                {% if loop.length > 1 %}
+                <div class="loop-info w-100 text-center mx-auto pt-3 d-none d-lg-block py-lg-0 py-3">{{ loop.index }} / {{ loop.length }}</div>   
+                {% endif %}  
+               
+                
+                
+                {% if loop.last %}
+        
+                  <a class="zobrazit-galerii text-center mx-auto mb-5 px-4 py-3 btn btn-tertiary" href="{{ url('<front>') }}{{ content.field_odkaz_na_galerii['#items'].value }}">Zobrazit celý katalog {{label}}</a>
+              
+                       
+                {% endif %}
+                </div> 
+                
+                  {% if loop.length > 1 %}
+                  <button type="button" title="předešlá ukázka" class="modal-prev btn  {% if loop.first %} disabled {% endif %}" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index - 1 }}"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+                    <button type="button" title="následující ukázka" class="modal-next btn {% if loop.last %} disabled {% endif %}" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index + 1 }}"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+                    {% endif %}
+                </div>
+                
+              </div>
+              
+            </div>
+            
+    
+        {% endfor %}
+
+         </div>
+
+      </div>
+
+      <div class="col-xl-5 col-lg-7 me-auto col-12">
+        {% if item.entity.field_ukazka_nazev_hracek.value %} 
+        {% for galleryitem in item.entity.field_galerie_produktu|first %}
+        <button class="{% if not loop.first %} d-none {% endif %} text-start btn text-uppercase btn-show-product-modal mb-4 w-100" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index }}"><h2 class="mb-0 position-relative">{{ item.entity.field_ukazka_nazev_hracek.value }}</h2> </button>
+        {% endfor %}
+        {% endif %}
+        {{ item.entity.field_popisek_produktu.value|raw }}
+       </div>
+      </div>
+
+
+      {% else %}
+
+        <div class="row align-items-center mb-5 mb-md-0 ukazka" id="{{ item.entity.field_nadpis_slidu.value }}">
+      <div class="col-xl-5 col-lg-7 ms-auto col-12 order-lg-1 order-2">
+        {% if item.entity.field_ukazka_nazev_hracek.value %} 
+        {% for galleryitem in item.entity.field_galerie_produktu|first %}
+        <button class="{% if not loop.first %} d-none {% endif %} text-start btn text-uppercase btn-show-product-modal mb-4 w-100" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index }}"><h2 id="{{ item.entity.field_nadpis_slidu.value }}" class="mb-0 position-relative">{{ item.entity.field_ukazka_nazev_hracek.value }}</h2> </button>
+        {% endfor %}
+        {% endif %}
+        {{ item.entity.field_popisek_produktu.value|raw }}
+       </div>
+
+      <div class="col-lg-5 col-md-12 order-lg-2 order-1 mb-md-5 mb-3">
+
+        <div class="gallery position-relative">
+          {% for galleryitem in item.entity.field_galerie_produktu %}
+          <button type="button" class="btn btn-gallery mx-auto {% if not loop.first %} d-none {% endif %}" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index }}">
+            <img loading="lazy" class="img-fluid" src="{{ file_url(galleryitem.entity.field_foto_produktu.entity.field_media_image.entity.uri.value) }}" alt="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.alt}}" width="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.width}}" height="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.height}}">
+            <div class="gallery-cta">Klikni pro ukázky</div>
+          </button>
+
+
+          <div class="modal" id="portfolioModal{{ loop.parent.loop.index }}-{{ loop.index }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+              <div class="modal-content">
+                <div class="modal-header position-relative d-flex flex-column justify-content-center">
+                  {% if loop.length > 1 %}
+                  <div class="loop-info w-100 text-center mx-auto d-lg-none d-block py-lg-0 py-3">{{ loop.index }} / {{ loop.length }}</div>               
+                  {% endif %}
+                  <button type="button" class="btn-close ms-auto position-absolute" data-bs-dismiss="modal" aria-label="Close"></button>
+                 </div>
+                 
+                
+                <div class="modal-body row pt-2 pt-lg-0">
+                
+                  <div class="col-lg-7 col-md-12 ps-lg-5 ps-0 pb-2 pb-lg-0">
+         
+                  <div class="d-block d-md-none small text-center mb-2"> Použij šipky nahoře.</div>
+      
+                    <img loading="lazy" class="img-fluid mx-auto d-block modal-img" src="{{ file_url(galleryitem.entity.field_foto_produktu.entity.field_media_image.entity.uri.value) }}" alt="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.alt}}" width="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.width}}" height="{{galleryitem.entity.field_foto_produktu.entity.field_media_image.height}}" >
+                  </div>
+                  <div class="col-lg-5 col-md-12">
+                    {{ galleryitem.entity.field_popisek_produktu.value|raw }}
+                    
+                  </div>
+
+              </div> 
+              <div class="modal-footer">
+              {% if loop.length > 1 %}
+                <div class="loop-info w-100 text-center mx-auto mb-1 pt-3 d-none d-lg-block py-lg-0 py-3">{{ loop.index }} / {{ loop.length }}</div>               
+                {% endif %}
+               
+                {% if loop.last %}
+                <a class="zobrazit-galerii text-center mx-auto mb-5 px-4 py-3 btn btn-tertiary" href="{{ url('<front>') }}{{ content.field_odkaz_na_galerii['#items'].value }}">Zobrazit celý katalog {{label}}</a>
+                {% endif %}
+              </div> 
+                {% if loop.length > 1 %}
+                <button type="button" title="předešlá ukázka" class="modal-prev btn  {% if loop.first %} disabled {% endif %}" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index - 1 }}"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+                  <button type="button" title="následující ukázka" class="modal-next btn  {% if loop.last %} disabled {% endif %}" data-bs-toggle="modal" data-bs-target="#portfolioModal{{ loop.parent.loop.index }}-{{ loop.index + 1 }}"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+                  {% endif %}
+              </div>
+              
+            </div>
+            
+          </div>
+    
+        {% endfor %}
+    
+         </div>
+
+      </div>
+
+      
+        </div>
+
+
+      {% endif %}
+    
+ 
+    {% endfor %}
+
+
+    <div class="text-center mt-5 mb-5 mb-md-0">
+      <a class="zobrazit-galerii text-center py-3 px-4 btn btn-tertiary" href="{{ url('<front>') }}{{ content.field_odkaz_na_galerii['#items'].value }}">Zobrazit celý katalog {{ label }}</a>
+      </div>
+  </div>
+  
+
+</article>

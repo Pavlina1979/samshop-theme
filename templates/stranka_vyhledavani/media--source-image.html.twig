@@ -1,0 +1,52 @@
+{#
+/**
+ * @file
+ * Theme override to present a media item.
+ *
+ * Available variables:
+ * - media: The media item, with limited access to object properties and
+ *   methods. Only method names starting with "get", "has", or "is" and
+ *   a few common methods such as "id", "label", and "bundle" are available.
+ *   For example:
+ *   - entity.getEntityTypeId() will return the entity type ID.
+ *   - entity.hasField('field_example') returns TRUE if the entity includes
+ *     field_example. (This does not indicate the presence of a value in this
+ *     field.)
+ *   Calling other methods, such as entity.delete(), will result in
+ *   an exception.
+ *   See \Drupal\Core\Entity\EntityInterface for a full list of methods.
+ * - name: Name of the media item.
+ * - content: Media content.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - view_mode: View mode; for example, "teaser" or "full".
+ * - attributes: HTML attributes for the containing element.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ *
+ * @see template_preprocess_media()
+ */
+#}
+<div{{ attributes.addClass(['search-media-item']) }}>
+  {{ title_suffix.contextual_links }}
+  <button type="button" class="btn btn-gallery" data-bs-toggle="modal" data-bs-target="#exampleModal-{{ content.field_media_image['#items'][0].target_id }}">
+    {{ content }}
+  </button>
+</div>
+
+<div class="modal galerie-modal" id="exampleModal-{{ content.field_media_image['#items'][0].target_id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+    <div class="modal-content">
+      <div class="modal-header position-relative d-flex flex-column justify-content-center">
+        <button type="button" class="btn-close position-absolute" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column justify-content-center align-items-center text-center">
+        <img class="img-fluid mx-auto d-block modal-img mb-4" src="{{ file_url(content.field_media_image[0]['#item'].entity.uri.value) }}" alt="{{ content.field_media_image[0]['#item'].alt }}" width="{{ content.field_media_image[0]['#item'].width }}" height="{{ content.field_media_image[0]['#item'].height }}">
+        <h3 class="h2">{{ content.field_media_image[0]['#item'].alt }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,25 @@
+.stranka-vysledky-vyhledavani {
+    .form-search {
+        display: block;
+        width: 300px;
+
+    }
+}
+
+.search-media-item {
+    flex: 1;
+
+    @media (min-width: 576px) {
+        flex: 0 0 45%;
+    }
+
+    @media (min-width: 992px) {
+        flex: 0 0 22%;
+    }
+    
+
+    img {
+        height: 300px;
+        object-fit: contain;
+    }
+}

@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ *
+ * Default product template.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - product: The rendered product fields.
+ *   Use 'product' to print them all, or print a subset such as
+ *   'product.title'. Use the following code to exclude the
+ *   printing of a given field:
+ *   @code
+ *   {{ product|without('title') }}
+ *   @endcode
+ * - product_entity: The product entity.
+ * - product_url: The product URL.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @ingroup themeable
+ */
+#}
+<div class="container mt-lg-5 mt-5 pt-lg-5 pt-0 mb-5">
+<article{{ attributes }}>
+
+  <h1>{{ product.title }}</h1>
+  <div class="row">
+    <div class="col-lg-5 col-sm-12">
+      <img class="img-fluid d-block" src="{{ file_url(product.variation_field_fotka_varianty[0]['#media'].field_media_image.entity.uri.value) }}" alt="">
+    </div>
+    <div class="col-lg-6 col-sm-12 ms-auto">
+      
+      <div class="mb-3">{{ product.body }}</div>
+
+     <div class="mb-3">{{ product.variation_price }}</div>
+
+     <div class="mb-3">{{ product.variation_field_skladem }}</div>
+
+     {% if product.variations['#items']|length > 1 %} Varianty {% endif %}
+     
+   {{ product.variations }}
+
+
+
+    </div>
+  </div>
+  
+
+  {# {{ product.variation_price.0['#markup'] }} #}
+
+  
+
+
+  
+</article>
+</div>

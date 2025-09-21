@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * Theme override for a field.
+ *
+ * To override output, copy the "field.html.twig" from the templates directory
+ * to your theme's directory and customize it, just like customizing other
+ * Drupal templates such as page.html.twig or node.html.twig.
+ *
+ * Instead of overriding the theming for all fields, you can also just override
+ * theming for a subset of fields using
+ * @link themeable Theme hook suggestions. @endlink For example,
+ * here are some theme hook suggestions that can be used for a field_foo field
+ * on an article node type:
+ * - field--node--field-foo--article.html.twig
+ * - field--node--field-foo.html.twig
+ * - field--node--article.html.twig
+ * - field--field-foo.html.twig
+ * - field--text-with-summary.html.twig
+ * - field.html.twig
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the containing element.
+ * - label_hidden: Whether to show the field label or not.
+ * - title_attributes: HTML attributes for the title.
+ * - label: The label for the field.
+ * - multiple: TRUE if a field can contain multiple items.
+ * - items: List of all the field items. Each item contains:
+ *   - attributes: List of HTML attributes for each item.
+ *   - content: The field item's content.
+ * - entity_type: The entity type to which the field belongs.
+ * - field_name: The name of the field.
+ * - field_type: The type of the field.
+ * - label_display: The display settings for the label.
+ *
+ * @see template_preprocess_field()
+ */
+#}
+
+
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    {% for item in items %}
+  <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="{{ loop.index0 }}" {% if loop.index0 == 0 %}class="active"  aria-current="true" {% endif %} aria-label="Slide {{ loop.index }}"></button>
+  {% endfor %}
+  </div>
+  <div class="carousel-inner">
+    {% for item in items %}
+    <div class="carousel-item {% if loop.index0 == 0 %} active {% endif %}">
+      {# verze s klasickým obrázkem 
+        <img loading="lazy" class="img-fluid d-block w-100 position-relative" src="{{ file_url(item.content['#paragraph'].field_fotka_slidu.entity.fileuri) }}" width="{{ item.content['#paragraph'].field_fotka_slidu.width }}" height="{{ item.content['#paragraph'].field_fotka_slidu.height }}" alt="{{ item.content['#paragraph'].field_nadpis_slidu.value }}">
+      #}
+      <img loading="lazy" class="img-fluid d-block w-100 position-relative" src="{{ file_url(item.content['#paragraph'].field_foto_slidu.entity.field_media_image.entity.uri.value) }}" width="{{ item.content['#paragraph'].field_foto_slidu.entity.field_media_image.width }}" height="{{ item.content['#paragraph'].field_foto_slidu.entity.field_media_image.height }}" alt="{{ item.content['#paragraph'].field_foto_slidu.entity.field_media_image.alt }}">
+
+      <div class="carousel-caption carousel-caption-right d-flex">
+        <div class="carousel-text position-relative text-center">
+          <p class="h5">{{ item.content['#paragraph'].field_nadpis_slidu.value }}</p>
+          <p class="mb-0">{{ item.content['#paragraph'].field_popisek_slidu.value }}</p>
+        </div>
+      </div>
+
+{#
+      {% if loop.index is odd %}
+    <div class="carousel-caption carousel-caption-right d-flex">
+      <div class="carousel-text position-relative text-center">
+        <h5>{{ item.content['#paragraph'].field_nadpis_slidu.value }}</h5>
+        <p class="mb-0">{{ item.content['#paragraph'].field_popisek_slidu.value }}</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="carousel-caption carousel-caption-left d-flex">
+      <div class="carousel-text position-relative">
+        <h5>{{ item.content['#paragraph'].field_nadpis_slidu.value }}</h5>
+        <p class="mb-0">{{ item.content['#paragraph'].field_popisek_slidu.value }}</p>
+      </div>
+    </div>
+    {% endif %}
+    #}
+    </div>
+    {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+   

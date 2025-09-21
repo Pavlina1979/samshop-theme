@@ -1,0 +1,23 @@
+name: SamShop
+type: theme
+description: 'Webová prezentace a eshop pro SamShop'
+core_version_requirement: ^10 || ^11
+
+libraries:
+  - samshop/global-styling
+  - samshop/global-scripts
+
+libraries-override:
+  webform/webform.element.managed_file: false
+
+base theme: stable9
+logo: logo.svg
+
+regions:
+  header: 'Hlavička'
+  kontakt_header: 'Kontaktní informace pod hlavičkou'
+  eshop_menu: 'Eshop menu'
+  zpracovani_objednavky: 'Zpracování objednávky'
+  slider: 'Slider'
+  content: 'Hlavní obsah'
+  footer: 'Patička'

@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Theme override for a 'form' element.
+ *
+ * Available variables
+ * - attributes: A list of HTML attributes for the wrapper element.
+ * - children: The child elements of the form.
+ *
+ * @see template_preprocess_form()
+ */
+#}
+<form{{ attributes.addClass('kontaktni-formular') }}>
+  {{ children }}
+</form>
+<p class="small mt-4">Kontaktní údaje slouží pouze k odeslání odpovědi na tvůj dotaz a nebudou použity pro žádný další účel</p>

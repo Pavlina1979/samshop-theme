@@ -1,0 +1,110 @@
+{#
+/**
+ * @file
+ * Theme override to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+{% for row in rows %}
+  {%
+    set row_classes = [
+      default_row_class ? 'views-row',
+    ]
+  %}
+
+  
+<ol class="row galerie overflow-hidden">
+  <li id="nadpis-kategorie-{{row.content['#node'].field_kategorie_galerii[0].target_id}}" class="col-xxl-2 col-lg-3 col-12 galerie-polozka position-relative d-flex justify-content-lg-center align-items-center my-3">
+    <h2 class="mb-lg-0 mb-3">{{ row.content['#node'].label }}</h2></li>
+  {% for image in row.content['#node'].field_fotka %}
+  <li class="col-xxl-2 col-lg-3 col-6 galerie-polozka position-relative my-lg-3 my-2">
+    <div class="galerie-cislo position-absolute">{{ loop.index }}.</div>
+      <button type="button" class="btn border border-2 galerie-border overflow-hidden h-100 galerie-button d-flex flex-column justify-content-center align-items-center" data-bs-toggle="modal" data-bs-target="#galleryModal{{ loop.parent.loop.index }}-{{ loop.index }}"><img class="img-fluid galerie-fotka py-2" src="{{ file_url(image.entity.field_media_image.entity.uri.value) }}" alt="{{ image.entity.field_media_image.alt }}" width="{{ image.entity.field_media_image.width }}" height="{{ image.entity.field_media_image.height }}" loading="lazy">
+      <p>{{ image.entity.field_media_image.alt }}</p>
+      </button>
+  </li>
+
+  {% endfor %}
+</ol>
+
+{% for image in row.content['#node'].field_fotka %}
+  <div class="modal galerie-modal" id="galleryModal{{ loop.parent.loop.index }}-{{ loop.index }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+      <div class="modal-content">
+        <div class="modal-header position-relative d-flex flex-column justify-content-center">
+          <h3 class="d-lg-block d-none m-0 text-center w-100">{{ row.content['#node'].label }}</h3>
+          {% if loop.length > 1 %}
+          <div class="loop-info text-center d-lg-none d-block w-100 py-3">{{ loop.index }} / {{ loop.length }}</div>               
+          {% endif %}
+          <button type="button" class="btn-close position-absolute" data-bs-dismiss="modal" aria-label="Close"></button>
+          
+        </div>
+
+                      <div class="d-block d-md-none small text-center my-2"> Použij šipky nahoře.</div>
+      
+       
+        <div class="modal-body d-flex flex-column justify-content-center">
+        
+      
+          <img loading="lazy" class="img-fluid mx-auto d-block modal-img" src="{{ file_url(image.entity.field_media_image.entity.uri.value) }}" alt="{{ image.entity.field_media_image.alt }}" width="{{ image.entity.field_media_image.width }}" height="{{ image.entity.field_media_image.height }}" >
+    
+          <h4 class="d-block d-lg-none mt-5 text-center">{{ image.entity.field_media_image.alt }}</h4>
+      </div>  
+
+      <div class="modal-footer text-center d-lg-block d-none">
+        <h4>{{ image.entity.field_media_image.alt }}</h4>
+        
+      {% if loop.length > 1 %}
+      <div class="loop-info mx-auto mb-1 d-none d-lg-block">{{ loop.index }} / {{ loop.length }}</div>               
+      {% endif %}
+      </div>
+
+      <div class="d-flex mx-auto flex-md-row flex-column justify-content-center align-items-center gap-2 mb-3">
+        <p class="mb-0">Zkopírovat odkaz na fotku produktu</p>
+        <button class="btn copy-to-clipboard">
+          <!--<div class="visually-hidden">{{ loop.index }} - {{image.entity.field_media_image.alt}}</div>-->
+          <div class="visually-hidden">{{url('<front>')}}{{file_url(image.entity.field_media_image.entity.uri.value)}}</div>
+      </button> 
+      </div>
+        {% if loop.length > 1 %}
+        <button type="button" title="předešlá ukázka" class="modal-prev btn {% if loop.parent.loop.first and loop.first %} disabled {% endif %}" data-bs-toggle="modal" data-bs-target="#galleryModal{% if not loop.parent.loop.first and loop.first %}{{ loop.parent.loop.index - 1 }}-1{% else %}{{ loop.parent.loop.index }}-{{ loop.index - 1 }}{% endif %}"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+          <button type="button" title="následující ukázka" class="modal-next btn {% if loop.parent.loop.last and loop.last %} disabled {% endif %}" data-bs-toggle="modal" data-bs-target="#galleryModal{% if not loop.parent.loop.last and loop.last %}{{ loop.parent.loop.index + 1 }}-1{% else %}{{ loop.parent.loop.index }}-{{ loop.index + 1}}{% endif %}"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+
+          {% endif %}
+
+      </div>
+      
+    </div>
+    
+  </div>
+
+{% endfor %}
+   
+
+{% endfor %}
+
+<script>
+
+  for (const elem of document.getElementsByClassName("copy-to-clipboard")) {
+
+    elem.addEventListener('click', function(e) {
+      navigator.clipboard.writeText(e.target.innerText)
+        .catch(err => console.error(err))
+      e.target.classList.add('clicked');
+    })
+  }
+
+</script>

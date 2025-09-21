@@ -1,0 +1,41 @@
+.kontaktni-formular {
+    input {
+        margin: 0 auto;
+    }
+
+    .form-file {
+        margin-bottom: 1rem;
+    }
+
+    .form-managed-file, .form-wrapper {
+        margin-bottom: 1.5rem;
+    }
+
+    #edit-field-prilozit-soubor-0--label {
+        display: none;
+    }
+
+    summary {
+        margin-bottom: .5rem;
+    }
+
+    .form-check-input {
+        vertical-align: sub;
+
+        &[type="checkbox"] {
+            border-radius: 0;
+        }
+    }
+    
+}
+
+.webform-submission-form {
+    .form-control.btn {
+        margin-inline: auto;
+        margin-bottom: 1rem;
+    }
+
+    .form-file {
+        margin-bottom: 1rem;
+    }
+}

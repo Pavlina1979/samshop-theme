@@ -1,0 +1,86 @@
+<?php
+
+/**
+ * Zajistí, že bude proměnná is_front dostupná všude
+ */
+
+function samshop_preprocess(&$variables, $hook)
+{
+	try {
+		$variables['is_front'] = \Drupal::service('path.matcher')->isFrontPage();
+	} catch (Exception $e) {
+		$variables['is_front'] = FALSE;
+	}
+	// Ensure the cache varies correctly (new in Drupal 8.3).
+	$variables['#cache']['contexts'][] = 'url.path.is_front';
+}
+
+/**
+ * Přidá možnost pojmenovávat si twig šablony pro formuláře
+ */
+function samshop_theme_suggestions_form_alter(array &$suggestions, array $variables) {
+    $suggestions[] = 'form__' . str_replace('-','_', $variables['element']['#id']);
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+/*
+function samshop_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+	$route_name = \Drupal::routeMatch()->getRouteName();
+	switch ($route_name) {
+	  case 'system.401':
+		// Unauthorized Access.
+		$error = 401;
+		break;
+  
+	  case 'system.403':
+		// Access Denied.
+		$error = 403;
+		break;
+  
+	  case 'system.404':
+		// Page Not Found.
+		$error = 404;
+		break;
+	}
+	if (isset($error)) {
+	  $suggestions[] = 'page__' . $error;
+	}
+  }
+*/
+/**
+ * V případě rozdílných cen variant zobrazí nejlevnější a nejdražší variantu
+ */
+  function samshop_preprocess_commerce_product(&$variables) {
+	$product = $variables['elements']['#commerce_product'];
+	
+	foreach( $product->variations as $variation) {
+		$prices[] = $variation->entity->getPrice()->getNumber();
+	}
+
+	$min_price = min($prices);
+  	$max_price = max($prices);
+
+  	if ($min_price != $max_price) {
+    	$variables['min_price'] = $min_price;
+    	$variables['max_price'] = $max_price;
+  	}
+
+	$variables['currency'] = $variation->entity->getPrice()->getCurrencyCode();
+  }
+  
+  /***
+   * Odstraní text z vyhledávacího tlačítka
+   */
+  function samshop_form_search_api_page_block_form_stranka_vyhledat_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state,$form_id) {
+	  $form['actions']['submit']['#value'] = '';
+	  $form['actions']['submit']['#attributes']['class'][] = 'search-button';
+	  $form['actions']['submit']['#attributes']['title'] = 'Prohledat stránky';
+  }
+
+  /*
+  function samshop_preprocess_commerce_order_receipt(&$variables) {
+	$variables['test'] = "test";
+  }
+  */

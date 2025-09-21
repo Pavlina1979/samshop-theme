@@ -1,0 +1,102 @@
+@use 'variables' as var;
+
+.product {
+    &-thumbnail {
+        height: 300px;
+
+        img {
+            height: 300px;
+            object-fit: contain;
+        }
+    }
+}
+
+.cart-block {
+    &--contents {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    &--summary__icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512' fill='%23000'%3e%3cpath d='M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H76.1l60.3 316.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H179.9l-9.1-48h317c14.3 0 26.9-9.5 30.8-23.3l54-192C578.3 52.3 563 32 541.8 32H122l-2.4-12.5C117.4 8.2 107.5 0 96 0H24zM176 512c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm336-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48z'/%3e%3c/svg%3e");
+        display: inline-block;
+        height: 18px;
+        width: 20px;
+        background-repeat: no-repeat;
+        background-position: center left;
+        background-size: 100% 100%;
+        margin-right: .5rem;
+    }
+
+    &--contents__links a {
+        background-color: var.$secondary;
+        color: white !important;
+        padding: .375rem .75rem;
+    }
+
+}
+
+#eshopMenu {
+    .navbar-nav .nav-link {
+        color: black;
+        &.active, &.is-active {
+            color: black !important;
+        }
+        
+    }
+}
+
+#edit-checkout {
+    margin-top: 1rem;
+}
+
+#edit-billing-information-profile-edit-button {
+    margin-bottom: 1rem;
+}
+
+input[value="Dokončení objednávky"] {
+    margin-bottom: 1rem;
+}
+
+#edit-review-billing-information {
+    margin-top: 1rem;
+}
+.img-nakupni-kosik {
+    max-width: 250px;
+}
+td.views-field.views-field-title {
+    min-width: 200px;
+    max-width: 300px;
+}
+.kosik-nadpis {
+    font-size: 1.125rem;
+}
+.cart-form {
+    .scroll-sipka {
+        position: sticky;
+        bottom: 0;
+    }
+
+    .scroll-sipka::before {
+        position: absolute;
+        bottom: 2rem;
+        width: 50px;
+        height: 30px;
+        content: '';
+        background: url('data:image/svg+xml,<%3Fxml version="1.0" encoding="UTF-8"%3F><svg width="136" height="82.3" fill="%23a0a0a0" version="1.1" viewBox="0 0 136 82.3" xmlns="http://www.w3.org/2000/svg"><path d="m115.5 41.2-20.6 20.4v20.6l41.1-41-41.1-41.2v20.6zm-94.9 0 20.6-20.6v-20.6l-41.2 41.2 41.2 41.1v-20.6z" fill="%23506a74"/></svg>') center center/contain no-repeat;
+        line-height: .5;
+    }
+}
+
+.kategorie-filtrovani {
+    .form-item-sort-by {
+        display: none !important;
+    }
+
+    input[type=submit] {
+        display: none !important;
+    }
+}
+    
+
+
